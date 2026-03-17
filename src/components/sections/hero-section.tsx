@@ -1,17 +1,17 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Search,
   ArrowRight,
+  X,
   ChevronLeft,
   ChevronRight,
   Download,
   Clock,
   CheckCircle2,
-  Layers,
   Box,
   Blocks,
   Brain,
@@ -27,7 +27,6 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { templates } from "@/data/templates";
 import { categories } from "@/data/categories";
@@ -67,36 +66,27 @@ const featured = templates.filter((t) => t.featured);
 export function HeroSection() {
   const router = useRouter();
   const [search, setSearch] = useState("");
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [spotlightIndex, setSpotlightIndex] = useState(0);
 
   const spotlight = featured[spotlightIndex];
 
-  const filteredTemplates = useMemo(() => {
-    let result = templates;
-    if (activeCategory) {
-      result = result.filter(
-        (t) => t.category.toLowerCase() === activeCategory.toLowerCase()
-      );
-    }
-    if (search) {
-      const q = search.toLowerCase();
-      result = result.filter(
-        (t) =>
-          t.title.toLowerCase().includes(q) ||
-          t.shortDescription.toLowerCase().includes(q) ||
-          t.tags.some((tag) => tag.toLowerCase().includes(q)) ||
-          t.stack.some((s) => s.toLowerCase().includes(q))
-      );
-    }
-    return result;
-  }, [search, activeCategory]);
+  const toggleTag = (name: string) => {
+    setSelectedTags((prev) =>
+      prev.includes(name) ? prev.filter((t) => t !== name) : [...prev, name]
+    );
+  };
+
+  const removeTag = (name: string) => {
+    setSelectedTags((prev) => prev.filter((t) => t !== name));
+  };
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (search.trim()) {
-      router.push(`/templates?search=${encodeURIComponent(search.trim())}`);
-    }
+    const params = new URLSearchParams();
+    if (search.trim()) params.set("search", search.trim());
+    if (selectedTags.length) params.set("category", selectedTags.join(","));
+    router.push(`/templates${params.toString() ? `?${params}` : ""}`);
   };
 
   const prevSpotlight = () =>
@@ -122,59 +112,61 @@ export function HeroSection() {
             <span className="gradient-text">infrastructure space</span>
           </h1>
 
-          {/* Search bar */}
+          {/* Search bar with chips */}
           <form
             onSubmit={handleSearchSubmit}
-            className="mx-auto max-w-2xl relative"
+            className="mx-auto max-w-2xl"
           >
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-500" />
-            <input
-              type="text"
-              placeholder="Search templates, stacks, categories..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="w-full h-13 rounded-xl border border-gray-700 bg-gray-900/80 pl-12 pr-32 text-base text-gray-100 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-violet-500 transition-all duration-200"
-            />
-            <Button
-              type="submit"
-              size="sm"
-              className="absolute right-2 top-1/2 -translate-y-1/2"
-            >
-              Search
-              <ArrowRight className="h-3.5 w-3.5 ml-1" />
-            </Button>
+            <div className="flex items-center flex-wrap gap-2 min-h-[52px] rounded-xl border border-gray-700 bg-gray-900/80 px-4 py-2 focus-within:ring-2 focus-within:ring-violet-500 focus-within:border-violet-500 transition-all duration-200">
+              <Search className="h-5 w-5 text-gray-500 shrink-0" />
+              {selectedTags.map((tag) => (
+                <span
+                  key={tag}
+                  className="inline-flex items-center gap-1 rounded-full border border-violet-500/30 bg-violet-500/15 px-2.5 py-0.5 text-sm text-violet-300"
+                >
+                  {tag}
+                  <button
+                    type="button"
+                    onClick={() => removeTag(tag)}
+                    className="hover:text-white transition-colors"
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                </span>
+              ))}
+              <input
+                type="text"
+                placeholder={selectedTags.length ? "Add more..." : "Search templates, stacks, categories..."}
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="flex-1 min-w-[120px] bg-transparent text-base text-gray-100 placeholder:text-gray-500 focus:outline-none"
+              />
+              <Button
+                type="submit"
+                size="sm"
+                className="shrink-0"
+              >
+                Search
+                <ArrowRight className="h-3.5 w-3.5 ml-1" />
+              </Button>
+            </div>
           </form>
         </div>
 
         {/* Category chips */}
-        <div className="flex gap-2 overflow-x-auto pb-3 scrollbar-none mb-20 sm:mb-28 justify-center flex-wrap">
-          <button
-            onClick={() => setActiveCategory(null)}
-            className={cn(
-              "flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm transition-all duration-200",
-              !activeCategory
-                ? "border-violet-500/50 bg-violet-500/15 text-white"
-                : "border-gray-800 bg-gray-900 text-gray-400 hover:border-gray-700 hover:text-gray-300"
-            )}
-          >
-            <Layers className="h-3.5 w-3.5" />
-            All
-          </button>
-          {categories.map((cat) => {
+        <div className="flex gap-2 overflow-x-auto pb-3 scrollbar-none mb-10 sm:mb-14 justify-center flex-wrap">
+          {categories.filter((cat) => ["AI Agents", "Cloud", "Observability", "Security", "Edge Computing", "Networking"].includes(cat.name)).map((cat) => {
             const Icon = iconMap[cat.icon] ?? Box;
-            const isActive =
-              activeCategory?.toLowerCase() === cat.name.toLowerCase();
+            const isActive = selectedTags.includes(cat.name);
             return (
               <button
                 key={cat.id}
-                onClick={() =>
-                  setActiveCategory(isActive ? null : cat.name)
-                }
+                onClick={() => toggleTag(cat.name)}
                 className={cn(
                   "flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm transition-all duration-200",
                   isActive
                     ? "border-violet-500/50 bg-violet-500/15 text-white"
-                    : "border-gray-800 bg-gray-900 text-gray-400 hover:border-gray-700 hover:text-gray-300"
+                    : "border-gray-800 bg-gray-900 text-gray-400 hover:border-violet-500/50 hover:bg-violet-500/10 hover:text-white"
                 )}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -185,54 +177,15 @@ export function HeroSection() {
         </div>
 
         {/* Featured spotlight carousel */}
-        {!search && !activeCategory && (
-          <div className="mb-10">
-            <SpotlightCard
-              template={spotlight}
-              index={spotlightIndex}
-              total={featured.length}
-              onPrev={prevSpotlight}
-              onNext={nextSpotlight}
-              onSelect={setSpotlightIndex}
-            />
-          </div>
-        )}
-
-        {/* Template grid */}
-        <div className="mb-2">
-          <div className="flex items-center justify-between mb-5">
-            <h2 className="text-xl font-semibold text-white">
-              {activeCategory
-                ? `${activeCategory} templates`
-                : search
-                ? `Results for "${search}"`
-                : "All templates"}
-              <span className="text-gray-500 font-normal text-base ml-2">
-                ({filteredTemplates.length})
-              </span>
-            </h2>
-            <Link
-              href="/templates"
-              className="text-sm text-violet-400 hover:text-violet-300 transition-colors flex items-center gap-1"
-            >
-              View all <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-
-          {filteredTemplates.length > 0 ? (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {filteredTemplates.slice(0, 12).map((template) => (
-                <TemplateGridCard key={template.id} template={template} />
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-16 rounded-xl border border-gray-800/30 bg-gray-900/30">
-              <p className="text-gray-400 text-lg mb-2">No templates found</p>
-              <p className="text-gray-500 text-sm">
-                Try a different search term or category
-              </p>
-            </div>
-          )}
+        <div className="mb-10">
+          <SpotlightCard
+            template={spotlight}
+            index={spotlightIndex}
+            total={featured.length}
+            onPrev={prevSpotlight}
+            onNext={nextSpotlight}
+            onSelect={setSpotlightIndex}
+          />
         </div>
       </div>
     </section>
@@ -258,7 +211,7 @@ function SpotlightCard({
 }) {
   return (
     <div className="relative rounded-2xl border border-gray-800/50 bg-gradient-to-br from-gray-900 via-gray-900/95 to-violet-950/20 overflow-hidden">
-      {/* Navigation arrows - inside card, not overlapping content */}
+      {/* Navigation arrows */}
       <button
         onClick={onPrev}
         className="absolute left-4 top-1/2 -translate-y-1/2 z-10 h-10 w-10 rounded-full bg-gray-900/90 border border-gray-700 flex items-center justify-center text-gray-400 hover:text-white hover:border-gray-600 transition-all"
@@ -370,65 +323,5 @@ function SpotlightCard({
         </div>
       </div>
     </div>
-  );
-}
-
-/* ─── Compact template grid card ─── */
-
-function TemplateGridCard({ template }: { template: Template }) {
-  return (
-    <Link href={`/templates/${template.slug}`} className="group block">
-      <div className="h-full rounded-xl border border-gray-800/50 bg-gray-900/40 p-4 transition-all duration-200 hover:border-violet-500/30 hover:bg-gray-900/70 hover:shadow-lg hover:shadow-violet-500/5">
-        {/* Category + verified */}
-        <div className="flex items-center justify-between mb-2.5">
-          <Badge variant="default" className="text-xs">
-            {template.category}
-          </Badge>
-          {template.verified && (
-            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
-          )}
-        </div>
-
-        {/* Title */}
-        <h3 className="font-semibold text-white text-sm mb-1 group-hover:text-violet-300 transition-colors line-clamp-1">
-          {template.title}
-        </h3>
-
-        {/* Description */}
-        <p className="text-gray-500 text-xs leading-relaxed mb-3 line-clamp-2">
-          {template.shortDescription}
-        </p>
-
-        {/* Tags */}
-        <div className="flex flex-wrap gap-1 mb-3">
-          {template.tags.slice(0, 2).map((tag) => (
-            <span
-              key={tag}
-              className="text-[10px] px-1.5 py-0.5 rounded bg-gray-800 text-gray-500 border border-gray-800"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        {/* Footer stats */}
-        <div className="flex items-center justify-between text-[11px] text-gray-600 pt-2.5 border-t border-gray-800/40">
-          <span className="flex items-center gap-1">
-            <Download className="h-3 w-3" />
-            {template.downloads.toLocaleString()}
-          </span>
-          <span className="flex items-center gap-1">
-            <Clock className="h-3 w-3" />
-            {template.estimatedSetupTime}
-          </span>
-          <Badge
-            variant={getDifficultyVariant(template.difficulty)}
-            className="text-[10px] px-1.5 py-0"
-          >
-            {template.difficulty}
-          </Badge>
-        </div>
-      </div>
-    </Link>
   );
 }

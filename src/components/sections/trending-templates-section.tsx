@@ -6,7 +6,7 @@ export function TrendingTemplatesSection() {
   const trending = templates.filter((t) => t.trending).slice(0, 6);
 
   return (
-    <section className="py-16">
+    <section className="pt-0 pb-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           <h2 className="text-3xl font-bold text-white">

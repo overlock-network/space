@@ -17,8 +17,9 @@ function TemplatesContent() {
   const initialStack = searchParams.get("stack") || "";
   const initialCategory = searchParams.get("category") || "";
   const initialFilter = searchParams.get("filter") || "";
+  const initialSearch = searchParams.get("search") || "";
 
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(initialSearch);
   const [category, setCategory] = useState(initialCategory);
   const [stack, setStack] = useState(initialStack);
   const [difficulty, setDifficulty] = useState("");
@@ -61,6 +62,33 @@ function TemplatesContent() {
         <p className="text-gray-400 text-lg">
           {filtered.length} template{filtered.length !== 1 ? "s" : ""} available
         </p>
+      </div>
+
+      {/* Category chips */}
+      <div className="flex gap-2 overflow-x-auto pb-3 scrollbar-none mb-6 flex-wrap">
+        <button
+          onClick={() => setCategory("")}
+          className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm transition-all duration-200 ${
+            !category
+              ? "border-violet-500/50 bg-violet-500/15 text-white"
+              : "border-gray-800 bg-gray-900 text-gray-400 hover:border-gray-700 hover:text-gray-300"
+          }`}
+        >
+          All
+        </button>
+        {categories.map((c) => (
+          <button
+            key={c.slug}
+            onClick={() => setCategory(category === c.name ? "" : c.name)}
+            className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm transition-all duration-200 ${
+              category === c.name
+                ? "border-violet-500/50 bg-violet-500/15 text-white"
+                : "border-gray-800 bg-gray-900 text-gray-400 hover:border-gray-700 hover:text-gray-300"
+            }`}
+          >
+            {c.name}
+          </button>
+        ))}
       </div>
 
       {/* Search and filter controls */}
