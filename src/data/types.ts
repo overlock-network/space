@@ -20,6 +20,7 @@ export interface Template {
   requirements: string[];
   steps: string[];
   relatedTemplates: string[];
+  ociRegistry: string;
 }
 
 export interface Creator {

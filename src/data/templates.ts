@@ -34,6 +34,7 @@ export const templates: Template[] = [
       "Apply the example composition to verify the setup",
       "Open the local dashboard to explore managed resources",
     ],
+    ociRegistry: "oci://registry.overlock.pub/templates/local-crossplane-lab:latest",
     relatedTemplates: ["crossplane-provider-sandbox", "terraform-cloud-bootstrap"],
   },
   {
@@ -75,6 +76,7 @@ export const templates: Template[] = [
       "Verify cluster health with kubectl get nodes",
       "Deploy the included sample workload to test cross-node scheduling",
     ],
+    ociRegistry: "oci://registry.overlock.pub/templates/hybrid-k3s-environment:latest",
     relatedTemplates: ["multi-node-edge-cluster", "remote-node-expansion-space"],
   },
   {
@@ -110,6 +112,7 @@ export const templates: Template[] = [
       "Deploy the root application to bootstrap the app-of-apps pattern",
       "Push a change to the sample app and observe automatic sync",
     ],
+    ociRegistry: "oci://registry.overlock.pub/templates/gitops-starter-space:latest",
     relatedTemplates: ["argocd-multi-cluster-gitops", "helm-chart-development-space"],
   },
   {
@@ -151,6 +154,7 @@ export const templates: Template[] = [
       "Launch a sample agent and verify GPU allocation",
       "Access the agent trace dashboard",
     ],
+    ociRegistry: "oci://registry.overlock.pub/templates/ai-agent-runtime-on-kubernetes:latest",
     relatedTemplates: ["monitoring-stack-prometheus-grafana", "kubernetes-rbac-playground"],
   },
   {
@@ -187,6 +191,7 @@ export const templates: Template[] = [
       "Verify TLS connectivity from a test client",
       "Confirm backup schedule is active",
     ],
+    ociRegistry: "oci://registry.overlock.pub/templates/secure-postgresql-space:latest",
     relatedTemplates: ["redis-cluster-for-microservices", "vault-secrets-management-space"],
   },
   {
@@ -227,6 +232,7 @@ export const templates: Template[] = [
       "Access Grafana through the configured ingress or port-forward",
       "Explore the pre-built Kubernetes dashboards",
     ],
+    ociRegistry: "oci://registry.overlock.pub/templates/monitoring-stack-prometheus-grafana:latest",
     relatedTemplates: [
       "full-observability-pipeline",
       "ai-agent-runtime-on-kubernetes",
@@ -267,6 +273,7 @@ export const templates: Template[] = [
       "Apply node labels for workload placement",
       "Deploy the edge application sample",
     ],
+    ociRegistry: "oci://registry.overlock.pub/templates/multi-node-edge-cluster:latest",
     relatedTemplates: ["hybrid-k3s-environment", "tailscale-connected-dev-space"],
   },
   {
@@ -302,6 +309,7 @@ export const templates: Template[] = [
       "Verify node status and resource reporting",
       "Test workload scheduling on the remote node",
     ],
+    ociRegistry: "oci://registry.overlock.pub/templates/remote-node-expansion-space:latest",
     relatedTemplates: ["hybrid-k3s-environment", "multi-node-edge-cluster"],
   },
   {
@@ -337,6 +345,7 @@ export const templates: Template[] = [
       "Create authentication credentials",
       "Push a test image and verify pull from within the cluster",
     ],
+    ociRegistry: "oci://registry.overlock.pub/templates/private-registry-setup:latest",
     relatedTemplates: ["minio-object-storage-space", "cert-manager-tls-automation"],
   },
   {
@@ -372,6 +381,7 @@ export const templates: Template[] = [
       "Run the provider locally with hot-reload enabled",
       "Apply test managed resources and verify reconciliation",
     ],
+    ociRegistry: "oci://registry.overlock.pub/templates/crossplane-provider-sandbox:latest",
     relatedTemplates: ["local-crossplane-lab", "terraform-cloud-bootstrap"],
   },
   {
@@ -413,6 +423,7 @@ export const templates: Template[] = [
       "Verify SSO login and cross-tool navigation",
       "Configure automated backup schedules",
     ],
+    ociRegistry: "oci://registry.overlock.pub/templates/self-hosted-internal-tools-space:latest",
     relatedTemplates: [
       "secure-postgresql-space",
       "nginx-ingress-gateway",
@@ -451,6 +462,7 @@ export const templates: Template[] = [
       "Verify connectivity from your local machine",
       "Start coding with your preferred remote IDE",
     ],
+    ociRegistry: "oci://registry.overlock.pub/templates/tailscale-connected-dev-space:latest",
     relatedTemplates: ["hybrid-k3s-environment", "docker-compose-dev-stack"],
   },
   {
@@ -486,6 +498,7 @@ export const templates: Template[] = [
       "Deploy the Redis Proxy for connection pooling",
       "Verify failover behavior by deleting the primary pod",
     ],
+    ociRegistry: "oci://registry.overlock.pub/templates/redis-cluster-for-microservices:latest",
     relatedTemplates: ["secure-postgresql-space", "minio-object-storage-space"],
   },
   {
@@ -527,6 +540,7 @@ export const templates: Template[] = [
       "Install the Vault Secrets Operator",
       "Create a sample secret and verify pod access",
     ],
+    ociRegistry: "oci://registry.overlock.pub/templates/vault-secrets-management-space:latest",
     relatedTemplates: ["cilium-network-policies-lab", "cert-manager-tls-automation"],
   },
   {
@@ -567,6 +581,7 @@ export const templates: Template[] = [
       "Run the verification script to confirm policy enforcement",
       "Progress through remaining scenarios",
     ],
+    ociRegistry: "oci://registry.overlock.pub/templates/cilium-network-policies-lab:latest",
     relatedTemplates: ["vault-secrets-management-space", "kubernetes-rbac-playground"],
   },
   {
@@ -604,6 +619,7 @@ export const templates: Template[] = [
       "Deploy a sample application across all clusters",
       "Verify sync status on each target cluster",
     ],
+    ociRegistry: "oci://registry.overlock.pub/templates/argocd-multi-cluster-gitops:latest",
     relatedTemplates: ["gitops-starter-space", "helm-chart-development-space"],
   },
   {
@@ -639,6 +655,7 @@ export const templates: Template[] = [
       "Access the MinIO console and create initial buckets",
       "Test S3 API access from within the cluster",
     ],
+    ociRegistry: "oci://registry.overlock.pub/templates/minio-object-storage-space:latest",
     relatedTemplates: ["private-registry-setup", "secure-postgresql-space"],
   },
   {
@@ -674,6 +691,7 @@ export const templates: Template[] = [
       "Create a test Certificate resource",
       "Verify certificate issuance and automatic renewal",
     ],
+    ociRegistry: "oci://registry.overlock.pub/templates/cert-manager-tls-automation:latest",
     relatedTemplates: ["nginx-ingress-gateway", "vault-secrets-management-space"],
   },
   {
@@ -709,6 +727,7 @@ export const templates: Template[] = [
       "Create example Ingress resources for test services",
       "Verify traffic routing and security headers",
     ],
+    ociRegistry: "oci://registry.overlock.pub/templates/nginx-ingress-gateway:latest",
     relatedTemplates: ["cert-manager-tls-automation", "cilium-network-policies-lab"],
   },
   {
@@ -745,6 +764,7 @@ export const templates: Template[] = [
       "Install the chart on the local cluster and run tests",
       "Publish the chart to ChartMuseum",
     ],
+    ociRegistry: "oci://registry.overlock.pub/templates/helm-chart-development-space:latest",
     relatedTemplates: ["gitops-starter-space", "argocd-multi-cluster-gitops"],
   },
   {
@@ -782,6 +802,7 @@ export const templates: Template[] = [
       "Export Terraform outputs to Kubernetes ConfigMaps",
       "Verify cluster connectivity from kubectl",
     ],
+    ociRegistry: "oci://registry.overlock.pub/templates/terraform-cloud-bootstrap:latest",
     relatedTemplates: ["local-crossplane-lab", "crossplane-provider-sandbox"],
   },
   {
@@ -816,6 +837,7 @@ export const templates: Template[] = [
       "Access services via preconfigured ports",
       "Customize configurations in the config directory",
     ],
+    ociRegistry: "oci://registry.overlock.pub/templates/docker-compose-dev-stack:latest",
     relatedTemplates: [
       "tailscale-connected-dev-space",
       "helm-chart-development-space",
@@ -856,6 +878,7 @@ export const templates: Template[] = [
       "Complete the first guided RBAC scenario",
       "Progress through advanced scenarios",
     ],
+    ociRegistry: "oci://registry.overlock.pub/templates/kubernetes-rbac-playground:latest",
     relatedTemplates: ["cilium-network-policies-lab", "vault-secrets-management-space"],
   },
   {
@@ -904,6 +927,7 @@ export const templates: Template[] = [
       "Explore correlated metrics, logs, and traces in Grafana",
       "Configure alerting rules and notification channels",
     ],
+    ociRegistry: "oci://registry.overlock.pub/templates/full-observability-pipeline:latest",
     relatedTemplates: [
       "monitoring-stack-prometheus-grafana",
       "nginx-ingress-gateway",

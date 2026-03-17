@@ -131,8 +131,10 @@ export default async function TemplatePage({ params }: PageProps) {
           {/* Action panel */}
           <div className="sticky top-24 space-y-5">
             <div className="rounded-xl border border-gray-800/50 bg-gray-900/50 p-5 space-y-3">
-              <Button className="w-full" size="lg">
-                <Play className="h-4 w-4 mr-2" /> Use Template
+              <Button className="w-full" size="lg" asChild>
+                <a href={`https://app.overlock.studio/configurations?action=import&oci=${encodeURIComponent(template.ociRegistry)}`} target="_blank" rel="noopener noreferrer">
+                  <Play className="h-4 w-4 mr-2" /> Use Template
+                </a>
               </Button>
               <Button variant="outline" className="w-full">
                 <Copy className="h-4 w-4 mr-2" /> Copy Config
